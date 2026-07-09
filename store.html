@@ -1,0 +1,674 @@
+<!DOCTYPE html><!-- Last Published: Wed Jul 01 2026 14:41:16 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="olympiareception.com" data-wf-page="68c9a330314c1e1271ef377a" data-wf-site="68a25157e0edb92947ffe4a2" lang="en-US"><head><meta charset="utf-8"/><title>Store — Olympia</title><meta content="Shop the official Olympia Store. Limited-edition apparel, tote bags, and accessories inspired by the restaurant’s signature style." name="description"/><meta content="Store — Olympia" property="og:title"/><meta content="Shop the official Olympia Store. Limited-edition apparel, tote bags, and accessories inspired by the restaurant’s signature style." property="og:description"/><meta content="/assets/images/68e13b91c84683a5c0b6a544_Shop.avif" property="og:image"/><meta content="Store — Olympia" name="twitter:title"/><meta content="Shop the official Olympia Store. Limited-edition apparel, tote bags, and accessories inspired by the restaurant’s signature style." name="twitter:description"/><meta content="/assets/images/68e13b91c84683a5c0b6a544_Shop.avif" name="twitter:image"/><meta property="og:type" content="website"/><meta content="summary_large_image" name="twitter:card"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="noindex" name="robots"/><link href="/assets/css/amritpalace.webflow.shared.2bf50beab.min.css" rel="stylesheet" type="text/css"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link href="https://fonts.gstatic.com" rel="preconnect"/><link rel="stylesheet" href="/assets/css/google-fonts.css"/><script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script><link href="/assets/images/68bf08843cbc855ea7ecfe60_32x32.png" rel="shortcut icon" type="image/x-icon"/><link href="/assets/images/68bf088790486c34f092093a_256x256.png" rel="apple-touch-icon"/><link href="/store" rel="canonical"/><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Store — Olympia",
+  "url": "/store",
+  "description": "Shop the official Olympia Store. Limited-edition apparel, tote bags, and accessories inspired by the restaurant's signature style.",
+  "inLanguage": "en-US",
+  "about": {
+    "@type": "Restaurant",
+    "name": "Olympia",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "/assets/images/oly-logo-grey.png"
+    },
+    "telephone": "+1 (514) 626-6626",
+    "sameAs": [
+      "https://olympiareception.com/",
+      "https://www.facebook.com/olympiagrilleddo",
+      "https://olympiareception.com/reservation/"
+    ]
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "name": "Olympia Store Products",
+    "description": "Limited drops that celebrate style and individuality",
+    "numberOfItems": 4,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "Product",
+          "name": "Blackout Cap AP",
+          "image": "/assets/images/68c9d182ef6a736fd76f91f9_Cap-Img.avif",
+          "url": "/product/blackout-cap-ap",
+          "offers": {
+            "@type": "Offer",
+            "price": "15.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "Product",
+          "name": "AP \"Heart of a Lion\" Tee",
+          "image": "/assets/images/68c9d173fb11dad0dbc82e73_Heart-T-Shirt.avif",
+          "url": "/product/ap-heart-of-a-lion-tee",
+          "offers": {
+            "@type": "Offer",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "Product",
+          "name": "AP Tote Bag",
+          "image": "/assets/images/68c9d169d8ea0c047b7b3123_Bag.avif",
+          "url": "/product/ap-tote-bag",
+          "offers": {
+            "@type": "Offer",
+            "price": "8.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "Product",
+          "name": "Blackout Tee",
+          "image": "/assets/images/68c9d17dbefec243f0a63e33_Blackout-T-Shirt.avif",
+          "url": "/product/blackout-tee",
+          "offers": {
+            "@type": "Offer",
+            "price": "24.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          }
+        }
+      }
+    ]
+  }
+}
+</script><!-- Header color change logic -->
+<script defer>
+  document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector(".header");
+    const hamburger = document.querySelector(".hamburger_menu");
+    if (!header || !hamburger) return;
+
+    const hero = document.getElementById("hero-section");
+    const storeHero = document.getElementById("diff-hero");
+    const storeDiff = document.getElementById("store-diff");
+    const productSection = document.getElementById("product-section");
+
+    const classes = ["is-colored", "is-colored-diff", "store_h", "store_pr"];
+    let isScrollColored = false;
+    let isManualColored = false;
+
+    function addObserver(target, className) {
+      if (!target) return;
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) {
+          classes.forEach(c => header.classList.remove(c));
+          header.classList.add(className);
+          isScrollColored = true;
+        } else {
+          header.classList.remove(className);
+          isScrollColored = false;
+        }
+      }, { threshold: 0 });
+      observer.observe(target);
+    }
+
+    addObserver(hero, "is-colored");
+    addObserver(storeHero, "is-colored-diff");
+    addObserver(storeDiff, "store_h");
+    addObserver(productSection, "store_pr");
+
+    hamburger.addEventListener("click", () => {
+      if (isScrollColored) return;
+      if (isManualColored) {
+        classes.forEach(c => header.classList.remove(c));
+        isManualColored = false;
+        return;
+      }
+      let classToAdd = null;
+      if (hero) classToAdd = "is-colored";
+      if (storeHero) classToAdd = "is-colored-diff";
+      if (storeDiff) classToAdd = "store_h";
+      if (productSection) classToAdd = "store_pr";
+      if (classToAdd) {
+        header.classList.add(classToAdd);
+        isManualColored = true;
+      }
+    });
+  });
+</script>
+
+<style>
+::-webkit-scrollbar-button {transition: 0ms !important;width: 0px;height: 0px;}
+::-webkit-scrollbar-track {background: transparent;}
+::-webkit-scrollbar-thumb {-webkit-border-radius: 0px;border-radius: 0px;background: transparent;opacity:0;}
+::-webkit-resizer {width: 0px;height: 0px;}
+::-webkit-scrollbar {width: 0px;}
+  
+[text-split] {opacity: 0;}
+html.w-editor [text-split] {opacity: 1;}
+
+.word {
+	overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  transform-origin: bottom;
+}
+
+  ::selection {
+  background-color: #d49653;
+  color: #2c2c2c;
+}
+
+::-moz-selection {
+  background-color: #d49653;
+  color: #2c2c2c;
+}
+</style><style>
+.background_hero .background {
+  opacity: 0;
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  transition: opacity 0.8s ease;
+}
+.background_hero .background.is-active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.preview_slider {
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.preview_slider.is-active {
+  opacity: 1;
+}
+
+/* Chrome, Safari, Edge, Opera */
+.q-num::-webkit-outer-spin-button,
+.q-num::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+.q-num[type=number] {
+  -moz-appearance: textfield;
+}
+</style><script type="text/javascript">window.__WEBFLOW_CURRENCY_SETTINGS = {"currencyCode":"USD","symbol":"$","decimal":",","fractionDigits":2,"group":".","template":"{{wf {\"path\":\"symbol\",\"type\":\"PlainText\"} }} {{wf {\"path\":\"amount\",\"type\":\"CommercePrice\"} }} {{wf {\"path\":\"currencyCode\",\"type\":\"PlainText\"} }}","hideDecimalForWholeNumbers":false};</script></head><body><div class="header"><div class="wrapper_header special_store"><div class="flex_header"><div class="left-side"><div class="flexbox"><a href="/" class="logo w-inline-block"><img loading="lazy" src="/assets/images/oly-logo-grey.png" alt="Olympia, logo, primary color, png"/></a><div class="menu_header"><a href="/" class="h-link w-inline-block"><div>Home</div></a><link rel="prerender" href="/"/><a href="/catering" class="h-link w-inline-block"><div>Catering</div></a><link rel="prerender" href="/catering"/><a href="/gift-cards" class="h-link w-inline-block"><div>Gift Cards</div></a><a href="/about" class="h-link w-inline-block"><div>About</div></a><link rel="prerender" href="/about"/><a href="/contact" class="h-link w-inline-block"><div>Contact</div></a><link rel="prerender" href="/contact"/></div></div></div><div class="middle_tabs"><a href="/" class="restaurant_link store w-inline-block"><div>Restaurant</div></a><link rel="prerender" href="/"/><a href="/store" aria-current="page" class="shop_link active w-inline-block w--current"><div>Shop</div></a><link rel="prerender" href="/store"/></div><div class="right-side"><div class="right_links"><div data-open-product="" data-wf-cart-type="rightDropdown" data-wf-cart-query="query Dynamo3 {
+  database {
+    id
+    commerceOrder {
+      comment
+      extraItems {
+        name
+        pluginId
+        pluginName
+        price {
+          decimalValue
+          string
+          unit
+          value
+        }
+      }
+      id
+      startedOn
+      statusFlags {
+        hasDownloads
+        hasSubscription
+        isFreeOrder
+        requiresShipping
+      }
+      subtotal {
+        decimalValue
+        string
+        unit
+        value
+      }
+      total {
+        decimalValue
+        string
+        unit
+        value
+      }
+      updatedOn
+      userItems {
+        count
+        id
+        price {
+          value
+          unit
+          decimalValue
+          string
+        }
+        product {
+          id
+          cmsLocaleId
+          draft
+          archived
+          f_ec_product_type_2dr10dr: productType {
+            id
+            name
+          }
+          f_name_: name
+          f_sku_properties_3dr: skuProperties {
+            id
+            name
+            enum {
+              id
+              name
+              slug
+            }
+          }
+        }
+        rowTotal {
+          decimalValue
+          string
+          unit
+          value
+        }
+        sku {
+          cmsLocaleId
+          draft
+          archived
+          f_main_image_4dr: mainImage {
+            url
+            file {
+              size
+              origFileName
+              createdOn
+              updatedOn
+              mimeType
+              width
+              height
+              variants {
+                origFileName
+                quality
+                height
+                width
+                s3Url
+                error
+                size
+              }
+            }
+            alt
+          }
+          f_sku_values_3dr: skuValues {
+            property {
+              id
+            }
+            value {
+              id
+            }
+          }
+          id
+        }
+        subscriptionFrequency
+        subscriptionInterval
+        subscriptionTrial
+      }
+      userItemsCount
+    }
+  }
+  site {
+    commerce {
+      id
+      businessAddress {
+        country
+      }
+      defaultCountry
+      defaultCurrency
+      quickCheckoutEnabled
+    }
+  }
+}" data-wf-page-link-href-prefix="" data-wf-cart-duration="450" class="w-commerce-commercecartwrapper cart_button" data-node-type="commerce-cart-wrapper"><a class="w-commerce-commercecartopenlink cart_box w-inline-block" role="button" aria-haspopup="dialog" aria-label="Open cart" data-node-type="commerce-cart-open-link" href="#"><div>Cart</div><div class="cart_icon"><div data-wf-bindings="%5B%7B%22innerHTML%22%3A%7B%22type%22%3A%22Number%22%2C%22filter%22%3A%7B%22type%22%3A%22numberPrecision%22%2C%22params%22%3A%5B%220%22%2C%22numberPrecision%22%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItemsCount%22%7D%7D%5D" class="w-commerce-commercecartopenlinkcount quantity_cart">0</div><img src="/assets/images/68caa1c8e54962b16678d1f1_cart-icon.png" loading="lazy" alt="cart icon, png, black"/></div></a><div style="display:none" class="w-commerce-commercecartcontainerwrapper w-commerce-commercecartcontainerwrapper--cartType-rightDropdown" data-node-type="commerce-cart-container-wrapper"><div data-node-type="commerce-cart-container" role="dialog" class="w-commerce-commercecartcontainer cart_container"><div class="w-commerce-commercecartheader cart_header"><div class="title_bag">Bag</div><a class="w-commerce-commercecartcloselink close_button w-inline-block" role="button" aria-label="Close cart" data-node-type="commerce-cart-close-link"><svg width="16px" height="16px" viewBox="0 0 16 16"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g fill-rule="nonzero" fill="#333333"><polygon points="6.23223305 8 0.616116524 13.6161165 2.38388348 15.3838835 8 9.76776695 13.6161165 15.3838835 15.3838835 13.6161165 9.76776695 8 15.3838835 2.38388348 13.6161165 0.616116524 8 6.23223305 2.38388348 0.616116524 0.616116524 2.38388348 6.23223305 8"></polygon></g></g></svg></a></div><div class="w-commerce-commercecartformwrapper cart_body"><form style="display:none" class="w-commerce-commercecartform" data-node-type="commerce-cart-form"><script type="text/x-wf-template" id="wf-template-dc33d9e9-0fd8-348a-a04d-43d80fcaabef">%3Cdiv%20class%3D%22w-commerce-commercecartitem%20cart_item%22%3E%3Cdiv%20class%3D%22product_image_cart%22%3E%3Cimg%20data-wf-bindings%3D%22%255B%257B%2522src%2522%253A%257B%2522type%2522%253A%2522ImageRef%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.sku.f_main_image_4dr%2522%257D%257D%255D%22%20src%3D%22%22%20alt%3D%22%22%20class%3D%22w-commerce-commercecartitemimage%20image%20w-dyn-bind-empty%22%2F%3E%3C%2Fdiv%3E%3Cdiv%20class%3D%22w-commerce-commercecartiteminfo%20info_product%22%3E%3Cdiv%20class%3D%22title_price_cart%22%3E%3Cdiv%20data-wf-bindings%3D%22%255B%257B%2522innerHTML%2522%253A%257B%2522type%2522%253A%2522PlainText%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.product.f_name_%2522%257D%257D%255D%22%20class%3D%22w-commerce-commercecartproductname%20title_pr%20w-dyn-bind-empty%22%3E%3C%2Fdiv%3E%3Cdiv%20data-wf-bindings%3D%22%255B%257B%2522innerHTML%2522%253A%257B%2522type%2522%253A%2522CommercePrice%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522price%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.price%2522%257D%257D%255D%22%20class%3D%22price_pr%22%3E%24%C2%A00%2C00%C2%A0USD%3C%2Fdiv%3E%3C%2Fdiv%3E%3Cscript%20type%3D%22text%2Fx-wf-template%22%20id%3D%22wf-template-dc33d9e9-0fd8-348a-a04d-43d80fcaabf7%22%3E%253Cli%2520class%253D%2522size_option%2522%253E%253Cspan%2520data-wf-bindings%253D%2522%25255B%25257B%252522innerHTML%252522%25253A%25257B%252522type%252522%25253A%252522PlainText%252522%25252C%252522filter%252522%25253A%25257B%252522type%252522%25253A%252522identity%252522%25252C%252522params%252522%25253A%25255B%25255D%25257D%25252C%252522dataPath%252522%25253A%252522database.commerceOrder.userItems%25255B%25255D.product.f_sku_properties_3dr%25255B%25255D.name%252522%25257D%25257D%25255D%2522%2520class%253D%2522w-dyn-bind-empty%2522%253E%253C%252Fspan%253E%253Cspan%253E%253A%2520%253C%252Fspan%253E%253Cspan%2520data-wf-bindings%253D%2522%25255B%25257B%252522innerHTML%252522%25253A%25257B%252522type%252522%25253A%252522CommercePropValues%252522%25252C%252522filter%252522%25253A%25257B%252522type%252522%25253A%252522identity%252522%25252C%252522params%252522%25253A%25255B%25255D%25257D%25252C%252522dataPath%252522%25253A%252522database.commerceOrder.userItems%25255B%25255D.product.f_sku_properties_3dr%25255B%25255D%252522%25257D%25257D%25255D%2522%2520class%253D%2522w-dyn-bind-empty%2522%253E%253C%252Fspan%253E%253C%252Fli%253E%3C%2Fscript%3E%3Cul%20data-wf-bindings%3D%22%255B%257B%2522optionSets%2522%253A%257B%2522type%2522%253A%2522CommercePropTable%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.product.f_sku_properties_3dr%5B%5D%2522%257D%257D%252C%257B%2522optionValues%2522%253A%257B%2522type%2522%253A%2522CommercePropValues%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.sku.f_sku_values_3dr%2522%257D%257D%255D%22%20class%3D%22w-commerce-commercecartoptionlist%22%20data-wf-collection%3D%22database.commerceOrder.userItems%255B%255D.product.f_sku_properties_3dr%22%20data-wf-template-id%3D%22wf-template-dc33d9e9-0fd8-348a-a04d-43d80fcaabf7%22%3E%3Cli%20class%3D%22size_option%22%3E%3Cspan%20data-wf-bindings%3D%22%255B%257B%2522innerHTML%2522%253A%257B%2522type%2522%253A%2522PlainText%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.product.f_sku_properties_3dr%255B%255D.name%2522%257D%257D%255D%22%20class%3D%22w-dyn-bind-empty%22%3E%3C%2Fspan%3E%3Cspan%3E%3A%20%3C%2Fspan%3E%3Cspan%20data-wf-bindings%3D%22%255B%257B%2522innerHTML%2522%253A%257B%2522type%2522%253A%2522CommercePropValues%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.product.f_sku_properties_3dr%255B%255D%2522%257D%257D%255D%22%20class%3D%22w-dyn-bind-empty%22%3E%3C%2Fspan%3E%3C%2Fli%3E%3C%2Ful%3E%3Cdiv%20class%3D%22qty_remove%22%3E%3Cdiv%20class%3D%22q-group%22%3E%3Ca%20href%3D%22%23%22%20class%3D%22q-dec%20w-inline-block%22%3E%3Cimg%20loading%3D%22lazy%22%20src%3D%22https%3A%2F%2Fcdn.prod.website-files.com%2F68a25157e0edb92947ffe4a2%2F68e1478505bd3ca39752bb3e_minus-icon.svg%22%20alt%3D%22minus%20icon%2C%20svg%2C%20dark%22%20class%3D%22increment-icon%22%2F%3E%3C%2Fa%3E%3Cinput%20aria-label%3D%22Update%20quantity%22%20data-wf-bindings%3D%22%255B%257B%2522value%2522%253A%257B%2522type%2522%253A%2522Number%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522numberPrecision%2522%252C%2522params%2522%253A%255B%25220%2522%252C%2522numberPrecision%2522%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.count%2522%257D%257D%252C%257B%2522data-commerce-sku-id%2522%253A%257B%2522type%2522%253A%2522ItemRef%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.sku.id%2522%257D%257D%255D%22%20data-wf-conditions%3D%22%257B%2522condition%2522%253A%257B%2522fields%2522%253A%257B%2522product%253Aec-product-type%2522%253A%257B%2522ne%2522%253A%2522e348fd487d0102946c9179d2a94bb613%2522%252C%2522type%2522%253A%2522Option%2522%257D%257D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D%2522%257D%22%20class%3D%22w-commerce-commercecartquantity%20q-num%22%20required%3D%22%22%20pattern%3D%22%5E%5B0-9%5D%2B%24%22%20inputMode%3D%22numeric%22%20type%3D%22number%22%20name%3D%22quantity%22%20autoComplete%3D%22off%22%20data-wf-cart-action%3D%22update-item-quantity%22%20data-commerce-sku-id%3D%22%22%20value%3D%221%22%2F%3E%3Ca%20href%3D%22%23%22%20class%3D%22q-inc%20w-inline-block%22%3E%3Cimg%20loading%3D%22lazy%22%20src%3D%22https%3A%2F%2Fcdn.prod.website-files.com%2F68a25157e0edb92947ffe4a2%2F68e1478505bd3ca39752bb3f_plus-icon.svg%22%20alt%3D%22plus%20icon%2C%20svg%2C%20dark%22%20class%3D%22increment-icon%22%2F%3E%3C%2Fa%3E%3C%2Fdiv%3E%3Ca%20href%3D%22%23%22%20role%3D%22button%22%20data-wf-bindings%3D%22%255B%257B%2522data-commerce-sku-id%2522%253A%257B%2522type%2522%253A%2522ItemRef%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.sku.id%2522%257D%257D%255D%22%20class%3D%22remove_buttons%20w-inline-block%22%20data-wf-cart-action%3D%22remove-item%22%20data-commerce-sku-id%3D%22%22%20aria-label%3D%22Remove%20item%20from%20cart%22%3E%3Cdiv%3ERemove%3C%2Fdiv%3E%3C%2Fa%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%2Fdiv%3E</script><div class="w-commerce-commercecartlist cart_list" data-wf-collection="database.commerceOrder.userItems" data-wf-template-id="wf-template-dc33d9e9-0fd8-348a-a04d-43d80fcaabef"><div class="w-commerce-commercecartitem cart_item"><div class="product_image_cart"><img data-wf-bindings="%5B%7B%22src%22%3A%7B%22type%22%3A%22ImageRef%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.sku.f_main_image_4dr%22%7D%7D%5D" src="" alt="" class="w-commerce-commercecartitemimage image w-dyn-bind-empty"/></div><div class="w-commerce-commercecartiteminfo info_product"><div class="title_price_cart"><div data-wf-bindings="%5B%7B%22innerHTML%22%3A%7B%22type%22%3A%22PlainText%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.product.f_name_%22%7D%7D%5D" class="w-commerce-commercecartproductname title_pr w-dyn-bind-empty"></div><div data-wf-bindings="%5B%7B%22innerHTML%22%3A%7B%22type%22%3A%22CommercePrice%22%2C%22filter%22%3A%7B%22type%22%3A%22price%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.price%22%7D%7D%5D" class="price_pr">$ 0,00 USD</div></div><script type="text/x-wf-template" id="wf-template-dc33d9e9-0fd8-348a-a04d-43d80fcaabf7">%3Cli%20class%3D%22size_option%22%3E%3Cspan%20data-wf-bindings%3D%22%255B%257B%2522innerHTML%2522%253A%257B%2522type%2522%253A%2522PlainText%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.product.f_sku_properties_3dr%255B%255D.name%2522%257D%257D%255D%22%20class%3D%22w-dyn-bind-empty%22%3E%3C%2Fspan%3E%3Cspan%3E%3A%20%3C%2Fspan%3E%3Cspan%20data-wf-bindings%3D%22%255B%257B%2522innerHTML%2522%253A%257B%2522type%2522%253A%2522CommercePropValues%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.product.f_sku_properties_3dr%255B%255D%2522%257D%257D%255D%22%20class%3D%22w-dyn-bind-empty%22%3E%3C%2Fspan%3E%3C%2Fli%3E</script><ul data-wf-bindings="%5B%7B%22optionSets%22%3A%7B%22type%22%3A%22CommercePropTable%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.product.f_sku_properties_3dr[]%22%7D%7D%2C%7B%22optionValues%22%3A%7B%22type%22%3A%22CommercePropValues%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.sku.f_sku_values_3dr%22%7D%7D%5D" class="w-commerce-commercecartoptionlist" data-wf-collection="database.commerceOrder.userItems%5B%5D.product.f_sku_properties_3dr" data-wf-template-id="wf-template-dc33d9e9-0fd8-348a-a04d-43d80fcaabf7"><li class="size_option"><span data-wf-bindings="%5B%7B%22innerHTML%22%3A%7B%22type%22%3A%22PlainText%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.product.f_sku_properties_3dr%5B%5D.name%22%7D%7D%5D" class="w-dyn-bind-empty"></span><span>: </span><span data-wf-bindings="%5B%7B%22innerHTML%22%3A%7B%22type%22%3A%22CommercePropValues%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.product.f_sku_properties_3dr%5B%5D%22%7D%7D%5D" class="w-dyn-bind-empty"></span></li></ul><div class="qty_remove"><div class="q-group"><a href="#" class="q-dec w-inline-block"><img loading="lazy" src="/assets/images/68e1478505bd3ca39752bb3e_minus-icon.svg" alt="minus icon, svg, dark" class="increment-icon"/></a><input aria-label="Update quantity" data-wf-bindings="%5B%7B%22value%22%3A%7B%22type%22%3A%22Number%22%2C%22filter%22%3A%7B%22type%22%3A%22numberPrecision%22%2C%22params%22%3A%5B%220%22%2C%22numberPrecision%22%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.count%22%7D%7D%2C%7B%22data-commerce-sku-id%22%3A%7B%22type%22%3A%22ItemRef%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.sku.id%22%7D%7D%5D" data-wf-conditions="%7B%22condition%22%3A%7B%22fields%22%3A%7B%22product%3Aec-product-type%22%3A%7B%22ne%22%3A%22e348fd487d0102946c9179d2a94bb613%22%2C%22type%22%3A%22Option%22%7D%7D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D%22%7D" class="w-commerce-commercecartquantity q-num" required="" pattern="^[0-9]+$" inputMode="numeric" type="number" name="quantity" autoComplete="off" data-wf-cart-action="update-item-quantity" data-commerce-sku-id="" value="1"/><a href="#" class="q-inc w-inline-block"><img loading="lazy" src="/assets/images/68e1478505bd3ca39752bb3f_plus-icon.svg" alt="plus icon, svg, dark" class="increment-icon"/></a></div><a href="#" role="button" data-wf-bindings="%5B%7B%22data-commerce-sku-id%22%3A%7B%22type%22%3A%22ItemRef%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.sku.id%22%7D%7D%5D" class="remove_buttons w-inline-block" data-wf-cart-action="remove-item" data-commerce-sku-id="" aria-label="Remove item from cart"><div>Remove</div></a></div></div></div></div><div class="w-commerce-commercecartfooter cart_footer"><div class="subs_texts"><div aria-atomic="true" aria-live="polite" class="w-commerce-commercecartlineitem cart-line-item"><div class="title_sub">Subtotal</div><div data-wf-bindings="%5B%7B%22innerHTML%22%3A%7B%22type%22%3A%22CommercePrice%22%2C%22filter%22%3A%7B%22type%22%3A%22price%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.subtotal%22%7D%7D%5D" class="w-commerce-commercecartordervalue price_cart"></div></div><div aria-atomic="true" aria-live="polite" class="w-commerce-commercecartlineitem cart-line-item"><div class="title_sub">Taxes</div><div class="w-commerce-commercecartordervalue price_cart">$ 0.00 USD</div></div><div aria-atomic="true" aria-live="polite" class="w-commerce-commercecartlineitem cart-line-item"><div class="title_sub">Delivery</div><div class="w-commerce-commercecartordervalue price_cart">Calculated in checkout</div></div></div><div class="buttons_checkout"><div data-node-type="commerce-cart-quick-checkout-actions" style="display:none" class="web_payments"><a data-node-type="commerce-cart-apple-pay-button" role="button" aria-label="Apple Pay" aria-haspopup="dialog" style="background-image:-webkit-named-image(apple-pay-logo-white);background-size:100% 50%;background-position:50% 50%;background-repeat:no-repeat" class="w-commerce-commercecartapplepaybutton apple_pay" tabindex="0"><div></div></a><a data-node-type="commerce-cart-quick-checkout-button" role="button" tabindex="0" aria-haspopup="dialog" style="display:none" class="w-commerce-commercecartquickcheckoutbutton pay_browser"><svg class="w-commerce-commercequickcheckoutgoogleicon" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16" viewBox="0 0 16 16"><defs><polygon id="google-mark-a" points="0 .329 3.494 .329 3.494 7.649 0 7.649"></polygon><polygon id="google-mark-c" points=".894 0 13.169 0 13.169 6.443 .894 6.443"></polygon></defs><g fill="none" fill-rule="evenodd"><path fill="#4285F4" d="M10.5967,12.0469 L10.5967,14.0649 L13.1167,14.0649 C14.6047,12.6759 15.4577,10.6209 15.4577,8.1779 C15.4577,7.6339 15.4137,7.0889 15.3257,6.5559 L7.8887,6.5559 L7.8887,9.6329 L12.1507,9.6329 C11.9767,10.6119 11.4147,11.4899 10.5967,12.0469"></path><path fill="#34A853" d="M7.8887,16 C10.0137,16 11.8107,15.289 13.1147,14.067 C13.1147,14.066 13.1157,14.065 13.1167,14.064 L10.5967,12.047 C10.5877,12.053 10.5807,12.061 10.5727,12.067 C9.8607,12.556 8.9507,12.833 7.8887,12.833 C5.8577,12.833 4.1387,11.457 3.4937,9.605 L0.8747,9.605 L0.8747,11.648 C2.2197,14.319 4.9287,16 7.8887,16"></path><g transform="translate(0 4)"><mask id="google-mark-b" fill="#fff"><use xlink:href="#google-mark-a"></use></mask><path fill="#FBBC04" d="M3.4639,5.5337 C3.1369,4.5477 3.1359,3.4727 3.4609,2.4757 L3.4639,2.4777 C3.4679,2.4657 3.4749,2.4547 3.4789,2.4427 L3.4939,0.3287 L0.8939,0.3287 C0.8799,0.3577 0.8599,0.3827 0.8459,0.4117 C-0.2821,2.6667 -0.2821,5.3337 0.8459,7.5887 L0.8459,7.5997 C0.8549,7.6167 0.8659,7.6317 0.8749,7.6487 L3.4939,5.6057 C3.4849,5.5807 3.4729,5.5587 3.4639,5.5337" mask="url(#google-mark-b)"></path></g><mask id="google-mark-d" fill="#fff"><use xlink:href="#google-mark-c"></use></mask><path fill="#EA4335" d="M0.894,4.3291 L3.478,6.4431 C4.113,4.5611 5.843,3.1671 7.889,3.1671 C9.018,3.1451 10.102,3.5781 10.912,4.3671 L13.169,2.0781 C11.733,0.7231 9.85,-0.0219 7.889,0.0001 C4.941,0.0001 2.245,1.6791 0.894,4.3291" mask="url(#google-mark-d)"></path></g></svg><svg class="w-commerce-commercequickcheckoutmicrosofticon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g fill="none" fill-rule="evenodd"><polygon fill="#F05022" points="7 7 1 7 1 1 7 1"></polygon><polygon fill="#7DB902" points="15 7 9 7 9 1 15 1"></polygon><polygon fill="#00A4EE" points="7 15 1 15 1 9 7 9"></polygon><polygon fill="#FFB700" points="15 15 9 15 9 9 15 9"></polygon></g></svg><div>Pay with browser.</div></a></div><a href="/checkout" value="Continue to Checkout" class="w-commerce-commercecartcheckoutbutton checkout_cart_btn" data-loading-text="Hang Tight..." data-node-type="cart-checkout-button">Continue to Checkout</a></div></div></form><div class="w-commerce-commercecartemptystate empty_state"><div aria-label="This cart is empty" aria-live="polite" class="title_nothing">Nothing here yet.</div><div aria-label="This cart is empty" aria-live="polite" class="desc_empty">Add your first piece of Olympia merch.</div><div class="button_empty"><a text-split="" letters-fade-in-hover="" href="#" class="button dark w-inline-block"><div class="button_box dark"><div>Explore Collection</div></div></a></div></div><div aria-live="assertive" style="display:none" data-node-type="commerce-cart-error" class="w-commerce-commercecarterrorstate error_c"><div class="w-cart-error-msg" data-w-cart-quantity-error="Product is not available in this quantity." data-w-cart-general-error="Something went wrong when adding this item to the cart." data-w-cart-checkout-error="Checkout is disabled on this site." data-w-cart-cart_order_min-error="The order minimum was not met. Add more items to your cart to continue." data-w-cart-subscription_error-error="Before you purchase, please use your email invite to verify your address so we can send order updates.">Product is not available in this quantity.</div></div></div></div></div></div></div><div data-w-id="dc33d9e9-0fd8-348a-a04d-43d80fcaac28" class="hamburger_menu special_store"><div class="menu_txt close">Close</div><div class="menu_txt open">Menu</div><div class="hamburger_box"><div class="line_1"></div><div class="line_2"></div></div></div><div class="mobile_cart"><div data-open-product="" data-wf-cart-type="rightSidebar" data-wf-cart-query="query Dynamo3 {
+  database {
+    id
+    commerceOrder {
+      comment
+      extraItems {
+        name
+        pluginId
+        pluginName
+        price {
+          decimalValue
+          string
+          unit
+          value
+        }
+      }
+      id
+      startedOn
+      statusFlags {
+        hasDownloads
+        hasSubscription
+        isFreeOrder
+        requiresShipping
+      }
+      subtotal {
+        decimalValue
+        string
+        unit
+        value
+      }
+      total {
+        decimalValue
+        string
+        unit
+        value
+      }
+      updatedOn
+      userItems {
+        count
+        id
+        price {
+          value
+          unit
+          decimalValue
+          string
+        }
+        product {
+          id
+          cmsLocaleId
+          draft
+          archived
+          f_ec_product_type_2dr10dr: productType {
+            id
+            name
+          }
+          f_name_: name
+          f_sku_properties_3dr: skuProperties {
+            id
+            name
+            enum {
+              id
+              name
+              slug
+            }
+          }
+        }
+        rowTotal {
+          decimalValue
+          string
+          unit
+          value
+        }
+        sku {
+          cmsLocaleId
+          draft
+          archived
+          f_main_image_4dr: mainImage {
+            url
+            file {
+              size
+              origFileName
+              createdOn
+              updatedOn
+              mimeType
+              width
+              height
+              variants {
+                origFileName
+                quality
+                height
+                width
+                s3Url
+                error
+                size
+              }
+            }
+            alt
+          }
+          f_sku_values_3dr: skuValues {
+            property {
+              id
+            }
+            value {
+              id
+            }
+          }
+          id
+        }
+        subscriptionFrequency
+        subscriptionInterval
+        subscriptionTrial
+      }
+      userItemsCount
+    }
+  }
+  site {
+    commerce {
+      id
+      businessAddress {
+        country
+      }
+      defaultCountry
+      defaultCurrency
+      quickCheckoutEnabled
+    }
+  }
+}" data-wf-page-link-href-prefix="" data-wf-cart-duration="450" class="w-commerce-commercecartwrapper cart_button" data-node-type="commerce-cart-wrapper"><a class="w-commerce-commercecartopenlink cart_box w-inline-block" role="button" aria-haspopup="dialog" aria-label="Open cart" data-node-type="commerce-cart-open-link" href="#"><div>Cart</div><div class="cart_icon"><div data-wf-bindings="%5B%7B%22innerHTML%22%3A%7B%22type%22%3A%22Number%22%2C%22filter%22%3A%7B%22type%22%3A%22numberPrecision%22%2C%22params%22%3A%5B%220%22%2C%22numberPrecision%22%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItemsCount%22%7D%7D%5D" class="w-commerce-commercecartopenlinkcount quantity_cart">0</div><img src="/assets/images/68caa1c8e54962b16678d1f1_cart-icon.png" loading="lazy" alt="cart icon, png, black"/></div></a><div style="display:none" class="w-commerce-commercecartcontainerwrapper w-commerce-commercecartcontainerwrapper--cartType-rightSidebar cart_window" data-node-type="commerce-cart-container-wrapper"><div data-node-type="commerce-cart-container" role="dialog" class="w-commerce-commercecartcontainer cart_container"><div class="w-commerce-commercecartheader cart_header"><div class="title_bag">Bag</div><a class="w-commerce-commercecartcloselink close_button w-inline-block" role="button" aria-label="Close cart" data-node-type="commerce-cart-close-link"><svg width="16px" height="16px" viewBox="0 0 16 16"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g fill-rule="nonzero" fill="#333333"><polygon points="6.23223305 8 0.616116524 13.6161165 2.38388348 15.3838835 8 9.76776695 13.6161165 15.3838835 15.3838835 13.6161165 9.76776695 8 15.3838835 2.38388348 13.6161165 0.616116524 8 6.23223305 2.38388348 0.616116524 0.616116524 2.38388348 6.23223305 8"></polygon></g></g></svg></a></div><div class="w-commerce-commercecartformwrapper cart_body"><form style="display:none" class="w-commerce-commercecartform" data-node-type="commerce-cart-form"><script type="text/x-wf-template" id="wf-template-dc33d9e9-0fd8-348a-a04d-43d80fcaac41">%3Cdiv%20class%3D%22w-commerce-commercecartitem%20cart_item%22%3E%3Cdiv%20class%3D%22product_image_cart%22%3E%3Cimg%20data-wf-bindings%3D%22%255B%257B%2522src%2522%253A%257B%2522type%2522%253A%2522ImageRef%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.sku.f_main_image_4dr%2522%257D%257D%255D%22%20src%3D%22%22%20alt%3D%22%22%20class%3D%22w-commerce-commercecartitemimage%20image%20w-dyn-bind-empty%22%2F%3E%3C%2Fdiv%3E%3Cdiv%20class%3D%22w-commerce-commercecartiteminfo%20info_product%22%3E%3Cdiv%20class%3D%22title_price_cart%22%3E%3Cdiv%20data-wf-bindings%3D%22%255B%257B%2522innerHTML%2522%253A%257B%2522type%2522%253A%2522PlainText%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.product.f_name_%2522%257D%257D%255D%22%20class%3D%22w-commerce-commercecartproductname%20title_pr%20w-dyn-bind-empty%22%3E%3C%2Fdiv%3E%3Cdiv%20data-wf-bindings%3D%22%255B%257B%2522innerHTML%2522%253A%257B%2522type%2522%253A%2522CommercePrice%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522price%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.price%2522%257D%257D%255D%22%20class%3D%22price_pr%22%3E%24%C2%A00%2C00%C2%A0USD%3C%2Fdiv%3E%3C%2Fdiv%3E%3Cscript%20type%3D%22text%2Fx-wf-template%22%20id%3D%22wf-template-dc33d9e9-0fd8-348a-a04d-43d80fcaac49%22%3E%253Cli%2520class%253D%2522size_option%2522%253E%253Cspan%2520data-wf-bindings%253D%2522%25255B%25257B%252522innerHTML%252522%25253A%25257B%252522type%252522%25253A%252522PlainText%252522%25252C%252522filter%252522%25253A%25257B%252522type%252522%25253A%252522identity%252522%25252C%252522params%252522%25253A%25255B%25255D%25257D%25252C%252522dataPath%252522%25253A%252522database.commerceOrder.userItems%25255B%25255D.product.f_sku_properties_3dr%25255B%25255D.name%252522%25257D%25257D%25255D%2522%2520class%253D%2522w-dyn-bind-empty%2522%253E%253C%252Fspan%253E%253Cspan%253E%253A%2520%253C%252Fspan%253E%253Cspan%2520data-wf-bindings%253D%2522%25255B%25257B%252522innerHTML%252522%25253A%25257B%252522type%252522%25253A%252522CommercePropValues%252522%25252C%252522filter%252522%25253A%25257B%252522type%252522%25253A%252522identity%252522%25252C%252522params%252522%25253A%25255B%25255D%25257D%25252C%252522dataPath%252522%25253A%252522database.commerceOrder.userItems%25255B%25255D.product.f_sku_properties_3dr%25255B%25255D%252522%25257D%25257D%25255D%2522%2520class%253D%2522w-dyn-bind-empty%2522%253E%253C%252Fspan%253E%253C%252Fli%253E%3C%2Fscript%3E%3Cul%20data-wf-bindings%3D%22%255B%257B%2522optionSets%2522%253A%257B%2522type%2522%253A%2522CommercePropTable%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.product.f_sku_properties_3dr%5B%5D%2522%257D%257D%252C%257B%2522optionValues%2522%253A%257B%2522type%2522%253A%2522CommercePropValues%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.sku.f_sku_values_3dr%2522%257D%257D%255D%22%20class%3D%22w-commerce-commercecartoptionlist%22%20data-wf-collection%3D%22database.commerceOrder.userItems%255B%255D.product.f_sku_properties_3dr%22%20data-wf-template-id%3D%22wf-template-dc33d9e9-0fd8-348a-a04d-43d80fcaac49%22%3E%3Cli%20class%3D%22size_option%22%3E%3Cspan%20data-wf-bindings%3D%22%255B%257B%2522innerHTML%2522%253A%257B%2522type%2522%253A%2522PlainText%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.product.f_sku_properties_3dr%255B%255D.name%2522%257D%257D%255D%22%20class%3D%22w-dyn-bind-empty%22%3E%3C%2Fspan%3E%3Cspan%3E%3A%20%3C%2Fspan%3E%3Cspan%20data-wf-bindings%3D%22%255B%257B%2522innerHTML%2522%253A%257B%2522type%2522%253A%2522CommercePropValues%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.product.f_sku_properties_3dr%255B%255D%2522%257D%257D%255D%22%20class%3D%22w-dyn-bind-empty%22%3E%3C%2Fspan%3E%3C%2Fli%3E%3C%2Ful%3E%3Cdiv%20class%3D%22qty_remove%22%3E%3Cdiv%20class%3D%22q-group%22%3E%3Ca%20href%3D%22%23%22%20class%3D%22q-dec%20w-inline-block%22%3E%3Cimg%20loading%3D%22lazy%22%20src%3D%22https%3A%2F%2Fcdn.prod.website-files.com%2F68a25157e0edb92947ffe4a2%2F68e1478505bd3ca39752bb3e_minus-icon.svg%22%20alt%3D%22minus%20icon%2C%20svg%2C%20dark%22%20class%3D%22increment-icon%22%2F%3E%3C%2Fa%3E%3Cinput%20aria-label%3D%22Update%20quantity%22%20data-wf-bindings%3D%22%255B%257B%2522value%2522%253A%257B%2522type%2522%253A%2522Number%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522numberPrecision%2522%252C%2522params%2522%253A%255B%25220%2522%252C%2522numberPrecision%2522%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.count%2522%257D%257D%252C%257B%2522data-commerce-sku-id%2522%253A%257B%2522type%2522%253A%2522ItemRef%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.sku.id%2522%257D%257D%255D%22%20data-wf-conditions%3D%22%257B%2522condition%2522%253A%257B%2522fields%2522%253A%257B%2522product%253Aec-product-type%2522%253A%257B%2522ne%2522%253A%2522e348fd487d0102946c9179d2a94bb613%2522%252C%2522type%2522%253A%2522Option%2522%257D%257D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D%2522%257D%22%20class%3D%22w-commerce-commercecartquantity%20q-num%22%20required%3D%22%22%20pattern%3D%22%5E%5B0-9%5D%2B%24%22%20inputMode%3D%22numeric%22%20type%3D%22number%22%20name%3D%22quantity%22%20autoComplete%3D%22off%22%20data-wf-cart-action%3D%22update-item-quantity%22%20data-commerce-sku-id%3D%22%22%20value%3D%221%22%2F%3E%3Ca%20href%3D%22%23%22%20class%3D%22q-inc%20w-inline-block%22%3E%3Cimg%20loading%3D%22lazy%22%20src%3D%22https%3A%2F%2Fcdn.prod.website-files.com%2F68a25157e0edb92947ffe4a2%2F68e1478505bd3ca39752bb3f_plus-icon.svg%22%20alt%3D%22plus%20icon%2C%20svg%2C%20dark%22%20class%3D%22increment-icon%22%2F%3E%3C%2Fa%3E%3C%2Fdiv%3E%3Ca%20href%3D%22%23%22%20role%3D%22button%22%20data-wf-bindings%3D%22%255B%257B%2522data-commerce-sku-id%2522%253A%257B%2522type%2522%253A%2522ItemRef%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.sku.id%2522%257D%257D%255D%22%20class%3D%22remove_buttons%20w-inline-block%22%20data-wf-cart-action%3D%22remove-item%22%20data-commerce-sku-id%3D%22%22%20aria-label%3D%22Remove%20item%20from%20cart%22%3E%3Cdiv%3ERemove%3C%2Fdiv%3E%3C%2Fa%3E%3C%2Fdiv%3E%3C%2Fdiv%3E%3C%2Fdiv%3E</script><div class="w-commerce-commercecartlist cart_list" data-wf-collection="database.commerceOrder.userItems" data-wf-template-id="wf-template-dc33d9e9-0fd8-348a-a04d-43d80fcaac41"><div class="w-commerce-commercecartitem cart_item"><div class="product_image_cart"><img data-wf-bindings="%5B%7B%22src%22%3A%7B%22type%22%3A%22ImageRef%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.sku.f_main_image_4dr%22%7D%7D%5D" src="" alt="" class="w-commerce-commercecartitemimage image w-dyn-bind-empty"/></div><div class="w-commerce-commercecartiteminfo info_product"><div class="title_price_cart"><div data-wf-bindings="%5B%7B%22innerHTML%22%3A%7B%22type%22%3A%22PlainText%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.product.f_name_%22%7D%7D%5D" class="w-commerce-commercecartproductname title_pr w-dyn-bind-empty"></div><div data-wf-bindings="%5B%7B%22innerHTML%22%3A%7B%22type%22%3A%22CommercePrice%22%2C%22filter%22%3A%7B%22type%22%3A%22price%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.price%22%7D%7D%5D" class="price_pr">$ 0,00 USD</div></div><script type="text/x-wf-template" id="wf-template-dc33d9e9-0fd8-348a-a04d-43d80fcaac49">%3Cli%20class%3D%22size_option%22%3E%3Cspan%20data-wf-bindings%3D%22%255B%257B%2522innerHTML%2522%253A%257B%2522type%2522%253A%2522PlainText%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.product.f_sku_properties_3dr%255B%255D.name%2522%257D%257D%255D%22%20class%3D%22w-dyn-bind-empty%22%3E%3C%2Fspan%3E%3Cspan%3E%3A%20%3C%2Fspan%3E%3Cspan%20data-wf-bindings%3D%22%255B%257B%2522innerHTML%2522%253A%257B%2522type%2522%253A%2522CommercePropValues%2522%252C%2522filter%2522%253A%257B%2522type%2522%253A%2522identity%2522%252C%2522params%2522%253A%255B%255D%257D%252C%2522dataPath%2522%253A%2522database.commerceOrder.userItems%255B%255D.product.f_sku_properties_3dr%255B%255D%2522%257D%257D%255D%22%20class%3D%22w-dyn-bind-empty%22%3E%3C%2Fspan%3E%3C%2Fli%3E</script><ul data-wf-bindings="%5B%7B%22optionSets%22%3A%7B%22type%22%3A%22CommercePropTable%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.product.f_sku_properties_3dr[]%22%7D%7D%2C%7B%22optionValues%22%3A%7B%22type%22%3A%22CommercePropValues%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.sku.f_sku_values_3dr%22%7D%7D%5D" class="w-commerce-commercecartoptionlist" data-wf-collection="database.commerceOrder.userItems%5B%5D.product.f_sku_properties_3dr" data-wf-template-id="wf-template-dc33d9e9-0fd8-348a-a04d-43d80fcaac49"><li class="size_option"><span data-wf-bindings="%5B%7B%22innerHTML%22%3A%7B%22type%22%3A%22PlainText%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.product.f_sku_properties_3dr%5B%5D.name%22%7D%7D%5D" class="w-dyn-bind-empty"></span><span>: </span><span data-wf-bindings="%5B%7B%22innerHTML%22%3A%7B%22type%22%3A%22CommercePropValues%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.product.f_sku_properties_3dr%5B%5D%22%7D%7D%5D" class="w-dyn-bind-empty"></span></li></ul><div class="qty_remove"><div class="q-group"><a href="#" class="q-dec w-inline-block"><img loading="lazy" src="/assets/images/68e1478505bd3ca39752bb3e_minus-icon.svg" alt="minus icon, svg, dark" class="increment-icon"/></a><input aria-label="Update quantity" data-wf-bindings="%5B%7B%22value%22%3A%7B%22type%22%3A%22Number%22%2C%22filter%22%3A%7B%22type%22%3A%22numberPrecision%22%2C%22params%22%3A%5B%220%22%2C%22numberPrecision%22%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.count%22%7D%7D%2C%7B%22data-commerce-sku-id%22%3A%7B%22type%22%3A%22ItemRef%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.sku.id%22%7D%7D%5D" data-wf-conditions="%7B%22condition%22%3A%7B%22fields%22%3A%7B%22product%3Aec-product-type%22%3A%7B%22ne%22%3A%22e348fd487d0102946c9179d2a94bb613%22%2C%22type%22%3A%22Option%22%7D%7D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D%22%7D" class="w-commerce-commercecartquantity q-num" required="" pattern="^[0-9]+$" inputMode="numeric" type="number" name="quantity" autoComplete="off" data-wf-cart-action="update-item-quantity" data-commerce-sku-id="" value="1"/><a href="#" class="q-inc w-inline-block"><img loading="lazy" src="/assets/images/68e1478505bd3ca39752bb3f_plus-icon.svg" alt="plus icon, svg, dark" class="increment-icon"/></a></div><a href="#" role="button" data-wf-bindings="%5B%7B%22data-commerce-sku-id%22%3A%7B%22type%22%3A%22ItemRef%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItems%5B%5D.sku.id%22%7D%7D%5D" class="remove_buttons w-inline-block" data-wf-cart-action="remove-item" data-commerce-sku-id="" aria-label="Remove item from cart"><div>Remove</div></a></div></div></div></div><div class="w-commerce-commercecartfooter cart_footer"><div class="subs_texts"><div aria-atomic="true" aria-live="polite" class="w-commerce-commercecartlineitem cart-line-item"><div class="title_sub">Subtotal</div><div data-wf-bindings="%5B%7B%22innerHTML%22%3A%7B%22type%22%3A%22CommercePrice%22%2C%22filter%22%3A%7B%22type%22%3A%22price%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.subtotal%22%7D%7D%5D" class="w-commerce-commercecartordervalue price_cart"></div></div><div aria-atomic="true" aria-live="polite" class="w-commerce-commercecartlineitem cart-line-item"><div class="title_sub">Taxes</div><div class="w-commerce-commercecartordervalue price_cart">$ 0.00 USD</div></div><div aria-atomic="true" aria-live="polite" class="w-commerce-commercecartlineitem cart-line-item"><div class="title_sub">Delivery</div><div class="w-commerce-commercecartordervalue price_cart">Calculated in checkout</div></div></div><div class="buttons_checkout"><div data-node-type="commerce-cart-quick-checkout-actions" style="display:none" class="web_payments"><a data-node-type="commerce-cart-apple-pay-button" role="button" aria-label="Apple Pay" aria-haspopup="dialog" style="background-image:-webkit-named-image(apple-pay-logo-white);background-size:100% 50%;background-position:50% 50%;background-repeat:no-repeat" class="w-commerce-commercecartapplepaybutton apple_pay" tabindex="0"><div></div></a><a data-node-type="commerce-cart-quick-checkout-button" role="button" tabindex="0" aria-haspopup="dialog" style="display:none" class="w-commerce-commercecartquickcheckoutbutton pay_browser"><svg class="w-commerce-commercequickcheckoutgoogleicon" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16" viewBox="0 0 16 16"><defs><polygon id="google-mark-a" points="0 .329 3.494 .329 3.494 7.649 0 7.649"></polygon><polygon id="google-mark-c" points=".894 0 13.169 0 13.169 6.443 .894 6.443"></polygon></defs><g fill="none" fill-rule="evenodd"><path fill="#4285F4" d="M10.5967,12.0469 L10.5967,14.0649 L13.1167,14.0649 C14.6047,12.6759 15.4577,10.6209 15.4577,8.1779 C15.4577,7.6339 15.4137,7.0889 15.3257,6.5559 L7.8887,6.5559 L7.8887,9.6329 L12.1507,9.6329 C11.9767,10.6119 11.4147,11.4899 10.5967,12.0469"></path><path fill="#34A853" d="M7.8887,16 C10.0137,16 11.8107,15.289 13.1147,14.067 C13.1147,14.066 13.1157,14.065 13.1167,14.064 L10.5967,12.047 C10.5877,12.053 10.5807,12.061 10.5727,12.067 C9.8607,12.556 8.9507,12.833 7.8887,12.833 C5.8577,12.833 4.1387,11.457 3.4937,9.605 L0.8747,9.605 L0.8747,11.648 C2.2197,14.319 4.9287,16 7.8887,16"></path><g transform="translate(0 4)"><mask id="google-mark-b" fill="#fff"><use xlink:href="#google-mark-a"></use></mask><path fill="#FBBC04" d="M3.4639,5.5337 C3.1369,4.5477 3.1359,3.4727 3.4609,2.4757 L3.4639,2.4777 C3.4679,2.4657 3.4749,2.4547 3.4789,2.4427 L3.4939,0.3287 L0.8939,0.3287 C0.8799,0.3577 0.8599,0.3827 0.8459,0.4117 C-0.2821,2.6667 -0.2821,5.3337 0.8459,7.5887 L0.8459,7.5997 C0.8549,7.6167 0.8659,7.6317 0.8749,7.6487 L3.4939,5.6057 C3.4849,5.5807 3.4729,5.5587 3.4639,5.5337" mask="url(#google-mark-b)"></path></g><mask id="google-mark-d" fill="#fff"><use xlink:href="#google-mark-c"></use></mask><path fill="#EA4335" d="M0.894,4.3291 L3.478,6.4431 C4.113,4.5611 5.843,3.1671 7.889,3.1671 C9.018,3.1451 10.102,3.5781 10.912,4.3671 L13.169,2.0781 C11.733,0.7231 9.85,-0.0219 7.889,0.0001 C4.941,0.0001 2.245,1.6791 0.894,4.3291" mask="url(#google-mark-d)"></path></g></svg><svg class="w-commerce-commercequickcheckoutmicrosofticon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g fill="none" fill-rule="evenodd"><polygon fill="#F05022" points="7 7 1 7 1 1 7 1"></polygon><polygon fill="#7DB902" points="15 7 9 7 9 1 15 1"></polygon><polygon fill="#00A4EE" points="7 15 1 15 1 9 7 9"></polygon><polygon fill="#FFB700" points="15 15 9 15 9 9 15 9"></polygon></g></svg><div>Pay with browser.</div></a></div><a href="/checkout" value="Continue to Checkout" class="w-commerce-commercecartcheckoutbutton checkout_cart_btn" data-loading-text="Hang Tight..." data-node-type="cart-checkout-button">Continue to Checkout</a></div></div></form><div class="w-commerce-commercecartemptystate empty_state"><div aria-label="This cart is empty" aria-live="polite" class="title_nothing">Nothing here yet.</div><div aria-label="This cart is empty" aria-live="polite" class="desc_empty">Add your first piece of Olympia merch.</div><div class="button_empty"><a text-split="" letters-fade-in-hover="" href="#" class="button dark w-inline-block"><div class="button_box dark"><div>Explore Collection</div></div></a></div></div><div aria-live="assertive" style="display:none" data-node-type="commerce-cart-error" class="w-commerce-commercecarterrorstate error_cart"><div class="w-cart-error-msg" data-w-cart-quantity-error="Product is not available in this quantity." data-w-cart-general-error="Something went wrong when adding this item to the cart." data-w-cart-checkout-error="Checkout is disabled on this site." data-w-cart-cart_order_min-error="The order minimum was not met. Add more items to your cart to continue." data-w-cart-subscription_error-error="Before you purchase, please use your email invite to verify your address so we can send order updates.">Product is not available in this quantity.</div></div></div></div></div></div></div></div></div></div></div><div class="mobile_menu"><div class="wrapper_menu"><div class="list_menu"><a href="/" class="mobile_menu_link w-inline-block"><div>home</div></a><a href="/catering" class="mobile_menu_link w-inline-block"><div>catering</div></a><a href="/gift-cards" class="mobile_menu_link w-inline-block"><div>gift card</div></a><a href="/store" aria-current="page" class="mobile_menu_link w-inline-block w--current"><div>store</div></a><a href="/about" class="mobile_menu_link w-inline-block"><div>about</div></a><a href="/contact" class="mobile_menu_link w-inline-block"><div>contact</div></a></div><div class="reserve_table"><div data-hover="false" data-delay="0" class="dropdown_mobile w-dropdown"><div class="dropdown_menu w-dropdown-toggle"><div>reserve a table</div><div class="icon_dropdown"><img src="/assets/images/68c9c21775852a6417f46e90_chevron-down.svg" loading="lazy" alt="chevron icon, svg, black"/></div></div><nav class="dropdown_reserves w-dropdown-list"><a href="https://olympiareception.com/reservation/" target="_blank" class="link_location w-dropdown-link">Book — Restaurant</a><a href="https://olympiareception.com/reservation/" target="_blank" class="link_location w-dropdown-link">Book — Reception</a></nav></div></div><div class="socials_contacts"><div class="address_menu"><div class="title_menu">Working Hours</div><div class="content_box"><div class="content_menu">Mon–Fri 11 AM — 10 PM<br/>Sat–Sun 11 AM — 10 PM<br/>Open 7 Days a Week</div></div></div><div class="address_menu"><div class="title_menu">Address</div><div class="content_box"><div class="content_menu">3855 A Boul. Saint-Jean <br/>Dollard-Des-Ormeaux, QC H9G 1X2</div><div class="content_menu">3855 A Boul. Saint-Jean <br/>Dollard-Des-Ormeaux, QC H9G 1X2</div></div></div></div></div></div><section id="store-diff" class="hero_store"><div class="wrapper_hero special_main"><div id="hero-sentinel" class="sentinel"></div><div class="middle_previews"><div class="flex_previews"><div class="preview_slider first"><div class="overlay_loader"></div><img src="/assets/images/oly-hall-4.jpg" loading="lazy" sizes="(max-width: 3200px) 100vw, 3200px" srcset="/assets/images/oly-hall-4.jpg 500w, /assets/images/oly-hall-4.jpg 800w, /assets/images/oly-hall-4.jpg 1080w, /assets/images/oly-hall-4.jpg 1600w, /assets/images/oly-hall-4.jpg 3200w" alt="image fullsize Olympia Store, jpg" class="image"/></div><div class="preview_slider second"><div class="overlay_loader"></div><img src="/assets/images/oly-greek-salad.webp" loading="lazy" sizes="(max-width: 3200px) 100vw, 3200px" srcset="/assets/images/oly-greek-salad.webp 500w, /assets/images/oly-greek-salad.webp 800w, /assets/images/oly-greek-salad.webp 1080w, /assets/images/oly-greek-salad.webp 1600w, /assets/images/oly-greek-salad.webp 3200w" alt="" class="image"/></div><div class="preview_slider third"><div class="overlay_loader"></div><img src="/assets/images/oly-shrimp.jpg" loading="lazy" sizes="(max-width: 3200px) 100vw, 3200px" srcset="/assets/images/oly-shrimp.jpg 500w, /assets/images/oly-shrimp.jpg 800w, /assets/images/oly-shrimp.jpg 1080w, /assets/images/oly-shrimp.jpg 3200w" alt="" class="image"/></div></div></div><div class="bottom_part center"><div class="hero_headline store_spec"><h1 letters-fade-in="" text-split="" class="h1_hero like_home">olympia<br/></h1><div class="flex_heading amrt_store"><div id="w-node-d61fa428-4c3f-4d5e-e453-757cb1c527e6-71ef377a"><div letters-fade-in="" text-split="" class="caption_heading">Everyday Essentials</div></div><h1 letters-fade-in="" text-split="" class="h1_hero like_home">store<br/></h1><div><div letters-fade-in="" text-split="" class="caption_heading">Limited Drops</div></div></div></div><a text-split="" letters-fade-in-hover="" href="#collections" class="button w-inline-block"><div class="button_box"><div>Explore Collection</div></div></a></div></div><div class="background_hero"><div class="overlay special_store"></div><div class="background first"><img src="/assets/images/oly-hall-4.jpg" loading="lazy" sizes="(max-width: 3200px) 100vw, 3200px" srcset="/assets/images/oly-hall-4.jpg 500w, /assets/images/oly-hall-4.jpg 800w, /assets/images/oly-hall-4.jpg 1080w, /assets/images/oly-hall-4.jpg 1600w, /assets/images/oly-hall-4.jpg 3200w" alt="image fullsize Olympia Store, jpg" class="image"/></div><div class="background second"><img src="/assets/images/oly-greek-salad.webp" loading="lazy" sizes="(max-width: 3200px) 100vw, 3200px" srcset="/assets/images/oly-greek-salad.webp 500w, /assets/images/oly-greek-salad.webp 800w, /assets/images/oly-greek-salad.webp 1080w, /assets/images/oly-greek-salad.webp 1600w, /assets/images/oly-greek-salad.webp 3200w" alt="" class="image"/></div><div class="background third"><img src="/assets/images/oly-shrimp.jpg" loading="lazy" sizes="(max-width: 3200px) 100vw, 3200px" srcset="/assets/images/oly-shrimp.jpg 500w, /assets/images/oly-shrimp.jpg 800w, /assets/images/oly-shrimp.jpg 1080w, /assets/images/oly-shrimp.jpg 3200w" alt="" class="image"/></div></div></section><section id="collections" class="best_sellers"><div class="wrapper_base"><div><h1 letters-fade-in="" text-split="" class="h2">best sellers</h1></div><div class="products_sellers"><div class="w-dyn-list"><div role="list" class="grid_prod_3 w-dyn-items"><div role="listitem" class="product_item w-dyn-item"><a href="/product/blackout-cap-ap" class="product_link w-inline-block"><div class="img_box_product"><div class="above_tag"><div class="tag_box_pr">Cap</div></div><img loading="lazy" data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_main_image_4dr%22%2C%22to%22%3A%22src%22%7D%5D" src="/assets/images/68c9d182ef6a736fd76f91f9_Cap-Img.avif" alt="AP Blackout Cap " sizes="100vw" srcset="/assets/images/68c9d182ef6a736fd76f91f9_Cap-Img-p-500.avif 500w, /assets/images/68c9d182ef6a736fd76f91f9_Cap-Img.avif 1014w" class="image"/></div><div class="name_price_pr"><div class="name_product">AP Blackout Cap </div><div data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_price_%22%2C%22to%22%3A%22innerHTML%22%7D%5D" class="pr_product">$ 12,99 USD</div></div></a></div><div role="listitem" class="product_item w-dyn-item"><a href="/product/ap-heart-of-a-lion-tee" class="product_link w-inline-block"><div class="img_box_product"><div class="above_tag"><div class="tag_box_pr">T-Shirt</div></div><img loading="lazy" data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_main_image_4dr%22%2C%22to%22%3A%22src%22%7D%5D" src="/assets/images/68c9d173fb11dad0dbc82e73_Heart-T-Shirt.avif" alt="AP “Heart of a Lion” Tee" sizes="100vw" srcset="/assets/images/68c9d173fb11dad0dbc82e73_Heart-T-Shirt-p-500.avif 500w, /assets/images/68c9d173fb11dad0dbc82e73_Heart-T-Shirt.avif 1012w" class="image"/></div><div class="name_price_pr"><div class="name_product">AP “Heart of a Lion” Tee</div><div data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_price_%22%2C%22to%22%3A%22innerHTML%22%7D%5D" class="pr_product">$ 24,99 USD</div></div></a></div><div role="listitem" class="product_item w-dyn-item"><a href="/product/ap-tote-bag" class="product_link w-inline-block"><div class="img_box_product"><div class="above_tag"><div class="tag_box_pr">Cap</div></div><img loading="lazy" data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_main_image_4dr%22%2C%22to%22%3A%22src%22%7D%5D" src="/assets/images/68c9d169d8ea0c047b7b3123_Bag.avif" alt="AP Tote Bag" sizes="100vw" srcset="/assets/images/68c9d169d8ea0c047b7b3123_Bag-p-500.avif 500w, /assets/images/68c9d169d8ea0c047b7b3123_Bag-p-800.avif 800w, /assets/images/68c9d169d8ea0c047b7b3123_Bag.avif 1014w" class="image"/></div><div class="name_price_pr"><div class="name_product">AP Tote Bag</div><div data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_price_%22%2C%22to%22%3A%22innerHTML%22%7D%5D" class="pr_product">$ 7,99 USD</div></div></a></div></div></div></div></div></section><section data-w-id="aaff1b1c-951b-7ef9-1c16-44616baf3fc8" class="fullsize_section"><div class="wrapper_video store_bottom"><div class="fx_store desktop_v"><div class="lg_bx"><div class="lg_txt biege">Olympia Merch is a fusion of Eastern heritage and street culture. Limited drops that celebrate style and individuality — created not as souvenirs, but as part of your everyday identity.</div></div><a text-split="" letters-fade-in-hover="" href="#all-products" class="button w-inline-block"><div class="button_box"><div>Order Now</div></div></a></div></div><div class="overlay_base fs"></div><div class="background_fullsize"><img sizes="(max-width: 3200px) 100vw, 3200px" srcset="/assets/images/oly-hall-2.jpg 500w, /assets/images/oly-hall-2.jpg 800w, /assets/images/oly-hall-2.jpg 1080w, /assets/images/oly-hall-2.jpg 3200w" alt="Olympia, fullsize, girl with merch t-shirt, jpg, photo" src="/assets/images/oly-hall-2.jpg" loading="lazy" class="image"/></div></section><div class="fx_store mobile_v"><div class="lg_bx"><div class="lg_txt biege">Olympia Merch is a fusion of Eastern heritage and street culture. Limited drops that celebrate style and individuality — created not as souvenirs, but as part of your everyday identity.</div><a text-split="" letters-fade-in-hover="" href="#" class="button dark w-inline-block"><div class="button_box dark"><div>Shop Now</div></div></a></div></div><section id="all-products"><div class="wrapper_base"><div><h1 letters-fade-in="" text-split="" class="h2">all products</h1></div><div class="all_products"><div class="w-dyn-list"><div role="list" class="grid_all w-dyn-items"><div role="listitem" class="w-dyn-item"><a href="/product/blackout-tee" class="product_link w-inline-block"><div class="img_box_product big_products"><div class="above_tag"><div class="tag_box_pr">T-Shirt</div></div><img loading="lazy" data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_main_image_4dr%22%2C%22to%22%3A%22src%22%7D%5D" src="/assets/images/68c9d17dbefec243f0a63e33_Blackout-T-Shirt.avif" alt="AP Blackout Tee" sizes="100vw" srcset="/assets/images/68c9d17dbefec243f0a63e33_Blackout-T-Shirt-p-500.avif 500w, /assets/images/68c9d17dbefec243f0a63e33_Blackout-T-Shirt-p-800.avif 800w, /assets/images/68c9d17dbefec243f0a63e33_Blackout-T-Shirt.avif 1520w" class="image"/></div><div class="name_price_pr"><div class="name_product">AP Blackout Tee</div><div data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_price_%22%2C%22to%22%3A%22innerHTML%22%7D%5D" class="pr_product">$ 24,99 USD</div></div></a></div><div role="listitem" class="w-dyn-item"><a href="/product/blackout-cap-ap" class="product_link w-inline-block"><div class="img_box_product big_products"><div class="above_tag"><div class="tag_box_pr">Cap</div></div><img loading="lazy" data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_main_image_4dr%22%2C%22to%22%3A%22src%22%7D%5D" src="/assets/images/68c9d182ef6a736fd76f91f9_Cap-Img.avif" alt="AP Blackout Cap " sizes="100vw" srcset="/assets/images/68c9d182ef6a736fd76f91f9_Cap-Img-p-500.avif 500w, /assets/images/68c9d182ef6a736fd76f91f9_Cap-Img.avif 1014w" class="image"/></div><div class="name_price_pr"><div class="name_product">AP Blackout Cap </div><div data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_price_%22%2C%22to%22%3A%22innerHTML%22%7D%5D" class="pr_product">$ 12,99 USD</div></div></a></div><div role="listitem" class="w-dyn-item"><a href="/product/ap-heart-of-a-lion-tee" class="product_link w-inline-block"><div class="img_box_product big_products"><div class="above_tag"><div class="tag_box_pr">T-Shirt</div></div><img loading="lazy" data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_main_image_4dr%22%2C%22to%22%3A%22src%22%7D%5D" src="/assets/images/68c9d173fb11dad0dbc82e73_Heart-T-Shirt.avif" alt="AP “Heart of a Lion” Tee" sizes="100vw" srcset="/assets/images/68c9d173fb11dad0dbc82e73_Heart-T-Shirt-p-500.avif 500w, /assets/images/68c9d173fb11dad0dbc82e73_Heart-T-Shirt.avif 1012w" class="image"/></div><div class="name_price_pr"><div class="name_product">AP “Heart of a Lion” Tee</div><div data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_price_%22%2C%22to%22%3A%22innerHTML%22%7D%5D" class="pr_product">$ 24,99 USD</div></div></a></div><div role="listitem" class="w-dyn-item"><a href="/product/ap-tote-bag" class="product_link w-inline-block"><div class="img_box_product big_products"><div class="above_tag"><div class="tag_box_pr">Cap</div></div><img loading="lazy" data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_main_image_4dr%22%2C%22to%22%3A%22src%22%7D%5D" src="/assets/images/68c9d169d8ea0c047b7b3123_Bag.avif" alt="AP Tote Bag" sizes="100vw" srcset="/assets/images/68c9d169d8ea0c047b7b3123_Bag-p-500.avif 500w, /assets/images/68c9d169d8ea0c047b7b3123_Bag-p-800.avif 800w, /assets/images/68c9d169d8ea0c047b7b3123_Bag.avif 1014w" class="image"/></div><div class="name_price_pr"><div class="name_product">AP Tote Bag</div><div data-wf-sku-bindings="%5B%7B%22from%22%3A%22f_price_%22%2C%22to%22%3A%22innerHTML%22%7D%5D" class="pr_product">$ 7,99 USD</div></div></a></div></div></div></div></div></section><section class="footer"><div class="wrapper_footer"><div class="content_line"><div class="address_hours only_hours"><div class="flexbox_box"><div class="address_box"><div class="title_footer">locations</div><div class="addresses_box"><div><div class="txt_footer">Restaurant</div><div class="txt_footer">3855 A Boul. Saint-Jean Dollard-Des-Ormeaux, QC H9G 1X2</div></div><div><div class="txt_footer">Reception</div><div class="txt_footer">3855 A Boul. Saint-Jean Dollard-Des-Ormeaux, QC H9G 1X2</div></div></div></div><div class="right_fotoer_box"><div class="title_footer">HOURS</div><div class="txt_footer"><br/><br/><br/>Restaurant <br/>Mon–Fri 11 AM — 10 PM<br/>Sat–Sun 11 AM — 10 PM<br/>Open 7 Days a Week<br/><br/>Reception <br/>Mon–Fri 11 AM — 10 PM<br/>Sat–Sun 11 AM — 10 PM<br/>Open 7 Days a Week</div></div></div></div><div id="w-node-fec112a8-dfda-1720-b88b-9e68da0a7250-da0a723d" class="middle_logo_footer"><img src="/assets/images/oly-logo-grey.png" loading="lazy" alt="Olympia, logo, primary color, png" class="image"/></div><div class="address_hours"><div class="flexbox_box footer_flex"><div id="w-node-fec112a8-dfda-1720-b88b-9e68da0a7254-da0a723d" class="address_box address"><div class="title_footer">CONTACT</div><div class="middle_links_footer"><div class="phones_footer"><div><div class="txt_footer">Restaurant</div><a fs-copyclip-message="Phone copied!" fs-copyclip-element="click" href="#" class="footer_link w-inline-block"><div class="txt_footer">+1 (514) 626-6626</div></a></div><div><div class="txt_footer">Reception</div><a fs-copyclip-message="Phone copied!" fs-copyclip-element="click" href="#" class="footer_link w-inline-block"><div class="txt_footer">+1 (514) 626-6000</div></a></div></div><a fs-copyclip-message="E-mail copied!" fs-copyclip-element="click" href="#" class="w-inline-block"><div class="txt_footer">E-mail Us</div></a></div></div><div id="w-node-fec112a8-dfda-1720-b88b-9e68da0a725c-da0a723d" class="right_fotoer_box newsletter"><div class="title_footer">NEWSLETTER</div><div><div class="txt_footer">Get the latest updates.</div><div class="txt_footer">Coming soon...</div></div></div></div></div></div><div class="links_footer"><div id="w-node-fec112a8-dfda-1720-b88b-9e68da0a7265-da0a723d" class="links_footer_list"><div class="title_links"><div class="txt_footer">Discover</div></div><div class="footer_links"><a href="/" class="txt_footer w-inline-block"><div>Home</div></a><a href="/catering" class="txt_footer w-inline-block"><div>Catering</div></a><a href="/gift-cards" class="txt_footer w-inline-block"><div>Gift Cards</div></a><a href="/about" class="txt_footer w-inline-block"><div>About</div></a><a href="/contact" class="txt_footer w-inline-block"><div>Contact</div></a></div></div><div id="w-node-fec112a8-dfda-1720-b88b-9e68da0a7279-da0a723d" class="links_footer_list"><div class="title_links"><div class="txt_footer">Legals</div></div><div class="footer_links"><a href="/privacy-policy" class="txt_footer w-inline-block"><div>Privacy Policy</div></a><a href="/terms-and-conditions" class="txt_footer w-inline-block"><div>Terms and Conditions</div></a><a href="/cookie-policy" class="txt_footer w-inline-block"><div>Cookie Policy</div></a></div></div><div class="empty_div"></div><div id="w-node-fec112a8-dfda-1720-b88b-9e68da0a7288-da0a723d" class="links_footer_list"><div class="title_links"><div class="txt_footer">Actions</div></div><div class="footer_links"><a href="/menu" target="_blank" class="txt_footer w-inline-block"><div>View Menu</div></a><a href="https://olympiareception.com/shop/" target="_blank" class="txt_footer w-inline-block"><div>Order Gift Card</div></a><a href="https://olympiareception.com/reservation/" target="_blank" class="txt_footer w-inline-block"><div>Reserve a Table</div></a></div></div><div id="w-node-fec112a8-dfda-1720-b88b-9e68da0a7299-da0a723d" class="links_footer_list"><div class="title_links"><div class="txt_footer">Socials</div></div><div class="footer_links"><a href="https://olympiareception.com/" target="_blank" class="txt_footer w-inline-block"><div>Instagram</div></a><a href="https://www.facebook.com/olympiagrilleddo" target="_blank" class="txt_footer w-inline-block"><div>Facebook</div></a></div></div></div><div class="footer_txt_lg"><div class="txt_lg">olympia</div></div><div class="last_line"><div class="copyright"><div class="txt_footer">© <span data-year="">2025</span> Olympia</div></div><div class="reserved"><div class="txt_footer">All Rights Reserved</div></div><div class="made_by"><div class="txt_footer">Made by <a href="https://artemiilebedev.com" target="_blank" class="spec_art_link">Artemii Lebedev</a></div></div></div></div></section><script src="/assets/js/jquery-3.5.1.min.dc5e7f18c8.js" type="text/javascript"></script><script src="/assets/js/webflow.ec5a503a.0d67196ed8384b54.js" type="text/javascript"></script><script>
+document.addEventListener("DOMContentLoaded", function () {
+  var header = document.querySelector(".header");
+  var hamburger = document.querySelector(".hamburger_menu");
+
+  if (!header) {
+    console.warn("Header: .header не найден");
+    return;
+  }
+  if (!hamburger) {
+    console.warn("Header: .hamburger_menu не найден");
+    return;
+  }
+
+  var hero = document.getElementById("hero-section");
+  var productSection = document.getElementById("product-section");
+
+  if (!hero) console.warn("Header: #hero-section не найден");
+  if (!productSection) console.warn("Header: #product-section не найден");
+
+  var sections = [
+    { el: hero, class: "is-colored" },
+    { el: productSection, class: "store_pr" }
+  ].filter(function (s) { return s.el; });
+
+  if (sections.length === 0) {
+    console.warn("Header: ни одна секция не найдена, смена по скроллу не будет работать");
+  }
+
+  var classes = ["is-colored", "store_pr"];
+  var isManualColored = false;
+
+  function setHeaderClass(className) {
+    classes.forEach(function (c) { header.classList.remove(c); });
+    if (className) header.classList.add(className);
+  }
+
+  function getActiveSection() {
+    var active = null;
+    var activeTop = Infinity;
+    for (var i = 0; i < sections.length; i++) {
+      var rect = sections[i].el.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight) {
+        if (rect.top < activeTop) {
+          activeTop = rect.top;
+          active = sections[i];
+        }
+      }
+    }
+    if (!active && sections.length) {
+      for (var j = sections.length - 1; j >= 0; j--) {
+        if (sections[j].el.getBoundingClientRect().top < 0) {
+          active = sections[j];
+          break;
+        }
+      }
+      if (!active) active = sections[0];
+    }
+    return active;
+  }
+
+  function updateFromScroll() {
+    if (isManualColored) return;
+    var active = getActiveSection();
+    setHeaderClass(active ? active.class : null);
+  }
+
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      updateFromScroll();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  updateFromScroll();
+
+  hamburger.addEventListener("click", function () {
+    if (isManualColored) {
+      setHeaderClass(null);
+      isManualColored = false;
+      return;
+    }
+    var active = getActiveSection();
+    if (active) {
+      setHeaderClass(active.class);
+      isManualColored = true;
+    }
+  });
+});
+</script>
+
+
+<!-- Finsweet Attributes -->
+<script async type="module"
+  src="/assets/js/attributes.js"
+  fs-copyclip>
+</script>
+
+<!-- Lenis Smooth Scroll -->
+<script src="/assets/js/lenis.js"></script>
+
+<style>
+  .pulse {
+    animation: pulseAnim 0.6s ease;
+  }
+  @keyframes pulseAnim {
+    0% { transform: scale(1); color: inherit; }
+    50% { transform: scale(1.2); color: #d36b00; }
+    100% { transform: scale(1); color: inherit; }
+  }
+</style>
+
+<!-- Lenis -->
+<script>
+  const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    direction: "vertical",
+    gestureDirection: "vertical",
+    smooth: true,
+    mouseMultiplier: 1,
+    smoothTouch: false,
+    touchMultiplier: 2,
+    infinite: false,
+  });
+
+  lenis.on("scroll", () => {});
+
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+</script>
+
+<!-- GSAP Animations -->
+<script src="/assets/js/split-type.js" defer></script>
+<script src="/assets/js/gsap.min.js" defer></script>
+<script src="/assets/js/ScrollTrigger.min.js" defer></script>
+<script defer type="text/javascript" src="/assets/js/69a708c1fc1c48959199d2bf_GSAP.txt"></script>
+
+<script defer type="text/javascript" src="/assets/js/69a709855cafbcca155ceedd_Video-Lazy.txt"></script>
+<script defer type="text/javascript" src="/assets/js/69a709ab1dfcff352f54f098_Auto-Year.txt"></script><script>
+document.addEventListener("DOMContentLoaded", () => {
+  const previews = document.querySelectorAll(".preview_slider");
+  const backgrounds = document.querySelectorAll(".background_hero .background");
+  const loaders = document.querySelectorAll(".overlay_loader");
+  let index = 0;
+  let interval;
+  const duration = 6000; // 6s
+
+  if (!previews.length || !backgrounds.length) return;
+
+  function showSlide(i) {
+    previews.forEach(p => p.classList.remove("is-active"));
+    backgrounds.forEach(b => b.classList.remove("is-active"));
+    loaders.forEach(l => {
+      l.style.transition = "none";
+      l.style.height = "0%";
+      l.offsetHeight; 
+    });
+
+    previews[i].classList.add("is-active");
+    backgrounds[i].classList.add("is-active");
+
+    requestAnimationFrame(() => {
+      loaders[i].style.transition = `height ${duration}ms linear`;
+      loaders[i].style.height = "100%";
+    });
+
+    index = i;
+  }
+
+  function startAutoPlay() {
+    clearInterval(interval);
+    interval = setInterval(() => {
+      let next = (index + 1) % previews.length;
+      showSlide(next);
+    }, duration);
+  }
+
+  previews.forEach((preview, i) => {
+    preview.addEventListener("click", () => {
+      clearInterval(interval);
+      showSlide(i);
+      startAutoPlay();
+    });
+  });
+
+  showSlide(0);
+  startAutoPlay();
+});
+</script>
+
+<script>
+$(document).on('click', '.q-inc', function(){
+  var $input = $(this).closest('.q-group').find('.q-num');
+  var val = parseInt($input.val(), 10);
+  $input.val(val + 1);
+  $input[0].dispatchEvent(new Event('change'));
+});
+
+$(document).on('click', '.q-dec', function(){
+  var $input = $(this).closest('.q-group').find('.q-num');
+  var val = parseInt($input.val(), 10);
+  $input.val(Math.max(val - 1, 1));
+  $input[0].dispatchEvent(new Event('change'));
+});
+</script></body></html>
